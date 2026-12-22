@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../app_colors.dart';
 import '../shared/app_log.dart';
 import '../shared/network_check.dart';
+import 'vendor_business_info_screen.dart';
 import 'vendor_payment_option_screen.dart';
 import 'vendor_ui.dart';
 
@@ -30,7 +31,8 @@ class VendorDocumentsScreen extends StatefulWidget {
 
 class _VendorDocumentsScreenState extends State<VendorDocumentsScreen> {
   final _docs = [
-    _VendorDoc('cnic', 'CNIC (front & back)', required: true),
+    _VendorDoc('cnic_front', 'CNIC front side', required: true),
+    _VendorDoc('cnic_back', 'CNIC back side', required: true),
     _VendorDoc('ntn', 'Business registration / NTN certificate'),
   ];
   bool _saving = false;
@@ -265,7 +267,13 @@ class _VendorDocumentsScreenState extends State<VendorDocumentsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: vendorSetupAppBar(context, 'Profile Setup'),
+      appBar: vendorSetupAppBar(
+        context,
+        'Profile Setup',
+        onRootBack: () => Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const VendorBusinessInfoScreen()),
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [

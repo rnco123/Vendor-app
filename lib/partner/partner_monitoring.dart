@@ -48,7 +48,7 @@ class _PartnerMonitoringPageState extends State<PartnerMonitoringPage> {
                 const Padding(
                   padding: EdgeInsets.fromLTRB(0, 16, 0, 0),
                   child: Text('Monitoring Rides',
-                      style: TextStyle(color: kPxGreen, fontSize: 18, fontWeight: FontWeight.w600)),
+                      style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
                 ),
                 const Divider(color: kPxBorder, height: 20),
                 Row(

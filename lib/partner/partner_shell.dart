@@ -113,14 +113,8 @@ class _PartnerShellState extends State<PartnerShell> {
           ),
           body: KeyedSubtree(key: ValueKey('$_page-$_nonce'), child: _body()),
           bottomNavigationBar: PartnerBottomNav(
-            current: _page <= PartnerPage.payments ? _page : PartnerPage.home,
-            onTap: (i) {
-              if (i == 4) {
-                _scaffoldKey.currentState?.openDrawer();
-              } else {
-                _goTo(i);
-              }
-            },
+            current: _page <= PartnerPage.monitoring ? _page : PartnerPage.home,
+            onTap: _goTo,
           ),
         ),
       ),
@@ -211,7 +205,7 @@ class PartnerBottomNav extends StatelessWidget {
     (Icons.directions_car_outlined, 'Driver'),
     (Icons.airline_seat_recline_normal, 'Passenger'),
     (Icons.account_balance_wallet_outlined, 'Payments'),
-    (Icons.more_horiz, 'More'),
+    (Icons.desktop_windows_outlined, 'Monitoring'),
   ];
 
   @override

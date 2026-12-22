@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../app_colors.dart';
+import '../email_signin_screen.dart';
 import '../shared/app_log.dart';
 import '../shared/network_check.dart';
 import '../shared/profile_image_service.dart';
@@ -47,6 +48,15 @@ class _VendorBusinessInfoScreenState extends State<VendorBusinessInfoScreen> {
     _contactController.dispose();
     _emailController.dispose();
     super.dispose();
+  }
+
+  Future<void> _exitSetup() async {
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const EmailLoginScreen()),
+      (_) => false,
+    );
   }
 
   Future<void> _prefill() async {
@@ -211,7 +221,11 @@ class _VendorBusinessInfoScreenState extends State<VendorBusinessInfoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: vendorSetupAppBar(context, 'Vendor Profile Setup'),
+      appBar: vendorSetupAppBar(
+        context,
+        'Vendor Profile Setup',
+        onRootBack: _exitSetup,
+      ),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -246,8 +260,11 @@ class _VendorBusinessInfoScreenState extends State<VendorBusinessInfoScreen> {
                       const SizedBox(height: 16),
                       VendorLabeledField(
                         label: 'Registration / NTN no.',
-                        hint: 'Enter tax ID / registration number',
+                        hint: 'e.g. 1234567-8',
                         controller: _taxIdController,
+                        keyboardType: TextInputType.phone,
+                        inputFormatters: vendorNtnFormatters,
+                        validator: vendorNtnValidator,
                       ),
                       const SizedBox(height: 16),
                       VendorLabeledField(

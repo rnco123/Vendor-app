@@ -231,7 +231,12 @@ class _PartnerEditProfileScreenState extends State<PartnerEditProfileScreen> {
                         VendorLabeledField(label: 'Business Type', hint: 'Enter business type', controller: _type),
                         const SizedBox(height: 14),
                         VendorLabeledField(
-                            label: 'Registration / NTN no.', hint: 'Enter tax ID / registration number', controller: _tax),
+                            label: 'Registration / NTN no.',
+                            hint: 'e.g. 1234567-8',
+                            controller: _tax,
+                            keyboardType: TextInputType.phone,
+                            inputFormatters: vendorNtnFormatters,
+                            validator: vendorNtnValidator),
                         const SizedBox(height: 14),
                         VendorLabeledField(
                             label: 'Business Address', hint: 'Enter your business address', controller: _address),
@@ -271,24 +276,6 @@ class _PartnerEditProfileScreenState extends State<PartnerEditProfileScreen> {
     );
   }
 }
-
-const List<String> _pakistanBanks = [
-  'Allied Bank',
-  'Askari Bank',
-  'Bank Alfalah',
-  'Bank Al Habib',
-  'BankIslami',
-  'Faysal Bank',
-  'Habib Bank Limited (HBL)',
-  'Habib Metropolitan Bank',
-  'JS Bank',
-  'MCB Bank',
-  'Meezan Bank',
-  'National Bank of Pakistan',
-  'Soneri Bank',
-  'Standard Chartered',
-  'United Bank Limited (UBL)',
-];
 
 const _methods = [
   ('jazzcash', 'JazzCash', 'Mobile wallet · Instant transfer', 'assets/images/jazzcash.png'),
@@ -515,7 +502,7 @@ class _PaymentDetailsSheetState extends State<_PaymentDetailsSheet> {
   late final _iban = TextEditingController(text: Px.text(widget.initial['iban']));
   late final _holder = TextEditingController(text: Px.text(widget.initial['account_title']));
   late String? _bank =
-      _pakistanBanks.contains(Px.text(widget.initial['bank_name'])) ? Px.text(widget.initial['bank_name']) : null;
+      kPakistanBanks.contains(Px.text(widget.initial['bank_name'])) ? Px.text(widget.initial['bank_name']) : null;
 
   bool get _isBank => widget.method == 'bank_transfer';
 
@@ -558,16 +545,9 @@ class _PaymentDetailsSheetState extends State<_PaymentDetailsSheet> {
                 style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
             if (_isBank) ...[
               _label('Select Bank'),
-              DropdownButtonFormField<String>(
+              VendorBankField(
                 initialValue: _bank,
-                isExpanded: true,
-                dropdownColor: kPxSurface2,
-                style: style,
-                iconEnabledColor: kPxMuted,
-                decoration: vendorInputDecoration('Select your bank'),
-                items: _pakistanBanks.map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
                 onChanged: (v) => setState(() => _bank = v),
-                validator: (v) => v == null || v.isEmpty ? 'Please select your bank' : null,
               ),
               _label('Account Number'),
               TextFormField(
@@ -832,7 +812,9 @@ class _PartnerNotificationsScreenState extends State<PartnerNotificationsScreen>
           }
           if (!snap.hasData) return const PxLoading();
           final docs = snap.data!.docs;
-          if (docs.isEmpty) return const PxEmpty('No notifications yet', icon: Icons.notifications_none_rounded);
+          if (docs.isEmpty) {
+            return const Center(child: PxEmpty('No notifications yet', icon: Icons.notifications_none_rounded));
+          }
           return ListView.separated(
             padding: const EdgeInsets.all(12),
             itemCount: docs.length,

@@ -122,7 +122,6 @@ class _EmailLoginScreenState extends State<EmailLoginScreen> {
       }
 
       if (!mounted) return;
-      _showSuccess('Welcome back!');
 
       Navigator.pushReplacement(
         context,
